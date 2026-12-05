@@ -1,0 +1,276 @@
+/*
+ * Styles des patterns GE (coque ge.ch, cadre d'app, carte, états).
+ * Uniquement des tokens : var(--md-…) pour GE, var(--calcite-…) pour Calcite.
+ * Les composants Calcite gardent leurs propres styles (thème : theme/ge-calcite.css).
+ */
+
+html,
+body {
+  margin: 0;
+  font-family: var(--md-ref-typeface-brand);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-background);
+}
+
+/* ---------- Coque ge.ch ---------- */
+.ge-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.ge-page__main {
+  flex: 1;
+  padding: 0 var(--md-ref-spacings-8) var(--md-ref-spacings-8);
+}
+
+/* Repli si les web components ge-header / ge-footer ne sont pas joignables. */
+ge-header-public:not(:defined),
+ge-footer:not(:defined) {
+  display: block;
+  background: var(--md-sys-color-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+ge-footer:not(:defined) {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 0;
+}
+.ge-repli {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 var(--md-ref-spacings-8);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: var(--md-ref-typeface-weight-medium);
+}
+ge-footer .ge-repli {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-ref-typeface-weight-regular);
+  gap: var(--md-ref-spacings-6);
+}
+:defined > .ge-repli {
+  display: none;
+}
+
+/* Fil d'Ariane */
+.ge-ariane {
+  margin: 0;
+  padding: var(--md-ref-spacings-4) 0;
+}
+.ge-ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-ref-spacings-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ge-ariane li + li::before {
+  content: "›";
+  margin-right: var(--md-ref-spacings-2);
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ge-ariane a {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+.ge-ariane a:hover,
+.ge-ariane a:focus-visible {
+  text-decoration: underline;
+}
+
+.ge-titre-page {
+  margin: var(--md-ref-spacings-6) 0 var(--md-ref-spacings-6);
+  font-size: var(--md-sys-typescale-headline-large-size);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+  font-weight: var(--md-sys-typescale-headline-large-weight);
+}
+
+/* ---------- Cadre d'app (zone app pleine largeur) ---------- */
+.ge-app {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface);
+}
+
+.ge-app__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-ref-spacings-4);
+  padding: var(--md-ref-spacings-2) var(--md-ref-spacings-2);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.ge-app__recherche {
+  width: var(--md-ref-spacings-80);
+}
+
+.ge-app__corps {
+  position: relative;
+  height: var(--ge-app-hauteur, 620px);
+}
+
+/* ---------- Carte (zone de remplacement du widget arcgis-map) ---------- */
+.ge-carte {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--md-ref-palette-neutral-98);
+  background-image:
+    linear-gradient(var(--md-ref-palette-neutral-90) 1px, transparent 1px),
+    linear-gradient(90deg, var(--md-ref-palette-neutral-90) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.ge-carte__fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ge-carte__outils-gauche {
+  position: absolute;
+  top: var(--md-ref-spacings-3);
+  left: var(--md-ref-spacings-3);
+}
+
+.ge-carte__outils-droite {
+  position: absolute;
+  top: var(--md-ref-spacings-3);
+  right: var(--md-ref-spacings-3);
+}
+
+.ge-carte__consigne {
+  position: absolute;
+  top: var(--md-ref-spacings-3);
+  left: var(--md-ref-spacings-16);
+  max-width: calc(100% - 160px);
+}
+
+.ge-carte__mention {
+  position: absolute;
+  right: var(--md-ref-spacings-3);
+  bottom: var(--md-ref-spacings-2);
+  font-size: var(--md-sys-typescale-body-small-size);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ge-carte__legende {
+  position: absolute;
+  left: var(--md-ref-spacings-3);
+  bottom: var(--md-ref-spacings-3);
+  padding: var(--md-ref-spacings-2) var(--md-ref-spacings-3);
+  background: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+.ge-carte__legende strong {
+  display: block;
+  margin-bottom: var(--md-ref-spacings-1);
+}
+
+/* Repères numérotés (contraintes) */
+.ge-repere {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--md-sys-color-surface);
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: var(--md-ref-typeface-weight-large);
+}
+.ge-repere--legende {
+  position: static;
+  display: inline-grid;
+  transform: none;
+  width: 12px;
+  height: 12px;
+  border-width: 0;
+  vertical-align: middle;
+  margin-right: var(--md-ref-spacings-1);
+}
+
+/* Point d'analyse */
+.ge-point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--md-sys-color-surface);
+  background: var(--md-sys-color-primary);
+  box-shadow: 0 1px 4px var(--md-sys-color-shadow-opacity-15);
+}
+
+/* ---------- Panneau ---------- */
+.ge-texte-aide {
+  margin: 0;
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ge-pied-panneau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-ref-spacings-2);
+  width: 100%;
+}
+
+/* ---------- États ---------- */
+.ge-etat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-ref-spacings-3);
+  padding: var(--md-ref-spacings-10) var(--md-ref-spacings-6);
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.ge-etat h2 {
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-small-size);
+  color: var(--md-sys-color-on-surface);
+}
+.ge-etat p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+/* ---------- Formulaire ---------- */
+.ge-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-ref-spacings-4);
+  max-width: 480px;
+  padding: var(--md-ref-spacings-4);
+}
+
+/* Utilitaire d'accessibilité */
+.ge-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Notice posée dans un panneau, entre les étapes */
+calcite-panel > calcite-notice {
+  display: block;
+  margin: var(--md-ref-spacings-3);
+}

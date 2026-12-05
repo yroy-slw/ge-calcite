@@ -1,0 +1,46 @@
+/*
+ * Tokens GE-DESIGN : rôles de couleur du thème clair (md-sys-color-*).
+ * Extrait de https://static.rec.etat-ge.ch/theme/css/light.css (valeurs identiques). Pas de thème sombre
+ * pour les apps ArcGIS (décision du kit).
+ */
+:root,
+.light {
+  --md-sys-color-primary: var(--md-ref-palette-primary-40);
+  --md-sys-color-on-primary: var(--md-ref-palette-primary-100);
+  --md-sys-color-primary-container: var(--md-ref-palette-primary-90);
+  --md-sys-color-on-primary-container: var(--md-ref-palette-primary-10);
+  --md-sys-color-secondary: var(--md-ref-palette-secondary-40);
+  --md-sys-color-on-secondary: var(--md-ref-palette-secondary-100);
+  --md-sys-color-secondary-container: var(--md-ref-palette-secondary-90);
+  --md-sys-color-on-secondary-container: var(--md-ref-palette-secondary-10);
+  --md-sys-color-tertiary: var(--md-ref-palette-tertiary-40);
+  --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary-90);
+  --md-sys-color-error: var(--md-ref-palette-error-40);
+  --md-sys-color-on-error: var(--md-ref-palette-error-100);
+  --md-sys-color-error-container: var(--md-ref-palette-error-90);
+  --md-sys-color-on-error-container: var(--md-ref-palette-error-10);
+  --md-sys-color-warning: var(--md-ref-palette-warning-40);
+  --md-sys-color-warning-container: var(--md-ref-palette-warning-90);
+  --md-sys-color-on-warning-container: var(--md-ref-palette-warning-10);
+  --md-sys-color-success: var(--md-ref-palette-success-40);
+  --md-sys-color-success-container: var(--md-ref-palette-success-90);
+  --md-sys-color-on-success-container: var(--md-ref-palette-success-10);
+  --md-sys-color-surface: var(--md-ref-palette-neutral-100);
+  --md-sys-color-surface-container-lowest: var(--md-ref-palette-neutral-98);
+  --md-sys-color-surface-container-low: var(--md-ref-palette-neutral-95);
+  --md-sys-color-surface-container: var(--md-ref-palette-neutral-98);
+  --md-sys-color-surface-container-high: var(--md-ref-palette-neutral-90);
+  --md-sys-color-surface-container-highest: var(--md-ref-palette-neutral-80);
+  --md-sys-color-surface-variant: var(--md-ref-palette-neutral-90);
+  --md-sys-color-on-surface: var(--md-ref-palette-neutral-10);
+  --md-sys-color-on-surface-variant: var(--md-ref-palette-neutral-variant-30);
+  --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-20);
+  --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-95);
+  --md-sys-color-inverse-primary: var(--md-ref-palette-primary-80);
+  --md-sys-color-background: var(--md-ref-palette-secondary-98);
+  --md-sys-color-on-background: var(--md-ref-palette-neutral-10);
+  --md-sys-color-outline: var(--md-ref-palette-neutral-variant-70);
+  --md-sys-color-outline-variant: var(--md-ref-palette-neutral-variant-80);
+  --md-sys-color-scrim: var(--md-ref-shadow-light-opacity-8);
+  --md-sys-color-shadow-opacity-15: var(--md-ref-shadow-light-opacity-15);
+}

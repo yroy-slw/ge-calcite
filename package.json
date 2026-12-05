@@ -1,0 +1,31 @@
+{
+  "name": "ge-calcite",
+  "version": "0.1.0",
+  "description": "Calcite à l'État de Genève : thème GE, coque ge.ch, patterns et vues de référence, dans un Storybook.",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "lint:calcite": "node scripts/lint-calcite.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@esri/calcite-components": "5.2.2",
+    "@fontsource/roboto": "5.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/web-components-vite": "11.0.2",
+    "lit": "3.3.3",
+    "playwright": "1.65.2",
+    "storybook": "11.0.2",
+    "vite": "8.4.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

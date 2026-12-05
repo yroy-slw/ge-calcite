@@ -1,0 +1,67 @@
+/*
+ * Thème GE pour Calcite : branche les variables de Calcite sur les tokens GE-DESIGN.
+ *
+ * C'est le seul endroit où l'on choisit les couleurs, les polices et les arrondis de Calcite.
+ * Dans les patterns et les vues : jamais de couleur en dur, uniquement var(--md-sys-…) ou var(--calcite-…).
+ *
+ * Variables Calcite : liste complète dans
+ * node_modules/@esri/calcite-components/dist/cdn/main.css (:root) et, par composant, dans
+ * node_modules/@esri/calcite-components/dist/docs/docs.json (champ « styles »).
+ */
+:root {
+  /* Marque */
+  --calcite-color-brand: var(--md-sys-color-primary);
+  --calcite-color-brand-hover: var(--md-ref-palette-primary-30);
+  --calcite-color-brand-press: var(--md-ref-palette-primary-20);
+  --calcite-color-brand-underline: var(--md-ref-palette-primary-80);
+  --calcite-color-focus: var(--md-sys-color-primary);
+
+  /* Fonds */
+  --calcite-color-background: var(--md-sys-color-background);
+  --calcite-color-foreground-1: var(--md-sys-color-surface);
+  --calcite-color-foreground-2: var(--md-sys-color-surface-container-low);
+  --calcite-color-foreground-3: var(--md-sys-color-surface-container-high);
+  --calcite-color-surface-1: var(--md-sys-color-surface);
+  --calcite-color-surface-2: var(--md-sys-color-surface-container-lowest);
+  --calcite-color-surface-3: var(--md-sys-color-surface-container-low);
+  --calcite-color-surface-4: var(--md-sys-color-surface-container-high);
+
+  /* Textes (contrastes sur blanc : 15,7 / 9,3 / 6,5 pour 1) */
+  --calcite-color-text-1: var(--md-sys-color-on-surface);
+  --calcite-color-text-2: var(--md-sys-color-on-surface-variant);
+  --calcite-color-text-3: var(--md-ref-palette-neutral-variant-40);
+  --calcite-color-text-link: var(--md-sys-color-primary);
+  --calcite-color-text-inverse: var(--md-sys-color-on-primary);
+
+  /* Bordures
+   * Écart volontaire : le contour des champs utilise neutral-variant-60 (3,2 pour 1 sur blanc)
+   * et non outline (neutral-variant-70, 2,3 pour 1), pour respecter WCAG 2.2 · 1.4.11
+   * (contraste des composants d'interface, 3 pour 1 minimum). */
+  --calcite-color-border-1: var(--md-sys-color-outline-variant);
+  --calcite-color-border-2: var(--md-sys-color-outline-variant);
+  --calcite-color-border-3: var(--md-ref-palette-neutral-variant-90);
+  --calcite-color-border-input: var(--md-ref-palette-neutral-variant-60);
+
+  /* États */
+  --calcite-color-status-info: var(--md-sys-color-primary);
+  --calcite-color-status-info-hover: var(--md-ref-palette-primary-30);
+  --calcite-color-status-info-press: var(--md-ref-palette-primary-20);
+  --calcite-color-status-success: var(--md-sys-color-success);
+  --calcite-color-status-success-hover: var(--md-ref-palette-success-30);
+  --calcite-color-status-success-press: var(--md-ref-palette-success-20);
+  --calcite-color-status-warning: var(--md-sys-color-warning);
+  --calcite-color-status-warning-hover: var(--md-ref-palette-warning-30);
+  --calcite-color-status-warning-press: var(--md-ref-palette-warning-20);
+  --calcite-color-status-danger: var(--md-sys-color-error);
+  --calcite-color-status-danger-hover: var(--md-ref-palette-error-30);
+  --calcite-color-status-danger-press: var(--md-ref-palette-error-20);
+
+  /* Typographie et formes */
+  --calcite-font-family: var(--md-ref-typeface-brand);
+  --calcite-corner-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* Boutons en pilule, comme dans le kit Figma GE. */
+calcite-button {
+  --calcite-button-corner-radius: var(--md-sys-shape-corner-full);
+}
