@@ -48,6 +48,6 @@ Voir [docs/demander-une-vue.md](docs/demander-une-vue.md).
 ## Limites
 
 - La carte ArcGIS n'est pas branchée (accès via le SITG) : zone de remplacement, contrôles Calcite réels.
-- Le header et le footer ge.ch sont chargés depuis `static.rec.etat-ge.ch`. Hors réseau, une version
-  de repli s'affiche.
+- Le header et le footer reprennent ceux de ge.ch (liens et logos officiels, `src/assets/`). Le menu
+  et la recherche du header ne sont pas fonctionnels.
 - Calcite est sous licence Esri (Master License Agreement).

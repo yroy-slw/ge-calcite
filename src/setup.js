@@ -21,18 +21,3 @@ import "./patterns/ge-base.css";
 document.documentElement.lang = "fr";
 setAssetPath(new URL("calcite/", window.location.href).href);
 defineCustomElements();
-
-// Coque ge.ch : web components officiels de l'État (header et footer).
-// Hors réseau, la coque affiche une version de repli (voir patterns/ge-base.css).
-const GE_COMPONENTS = [
-  "https://static.rec.etat-ge.ch/webcomponents/ge-header/latest/ge-header.js",
-  "https://static.rec.etat-ge.ch/webcomponents/ge-footer/latest/ge-footer.js",
-];
-for (const src of GE_COMPONENTS) {
-  if (!document.querySelector(`script[src="${src}"]`)) {
-    const s = document.createElement("script");
-    s.type = "module";
-    s.src = src;
-    document.head.appendChild(s);
-  }
-}

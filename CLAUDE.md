@@ -18,7 +18,7 @@ d'apps cartographiques sur mesure **directement en code**, sans maquette Figma i
 ## Règles
 
 **Composants**
-- Uniquement des composants Calcite (`calcite-*`) et la coque ge.ch (`ge-header-public`, `ge-footer`).
+- Uniquement des composants Calcite (`calcite-*`) et la coque ge.ch (`coque()`, header et footer repris de ge.ch).
   Pas de composant maison quand Calcite en a un. Pas d'autre librairie d'interface.
 - Version de Calcite fixée dans `package.json`. Sa documentation fait foi :
   `node_modules/@esri/calcite-components/dist/docs/docs.json` (props, slots, variables CSS, dépréciations).

@@ -24,32 +24,105 @@ body {
   padding: 0 var(--md-ref-spacings-8) var(--md-ref-spacings-8);
 }
 
-/* Repli si les web components ge-header / ge-footer ne sont pas joignables. */
-ge-header-public:not(:defined),
-ge-footer:not(:defined) {
-  display: block;
+/* Lien d'évitement : visible seulement au clavier */
+.ge-evitement {
+  position: absolute;
+  left: var(--md-ref-spacings-4);
+  top: -100px;
+  z-index: 10;
+  padding: var(--md-ref-spacings-2) var(--md-ref-spacings-4);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+.ge-evitement:focus {
+  top: var(--md-ref-spacings-2);
+}
+
+/* Header ge.ch */
+.ge-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 0 var(--md-ref-spacings-8);
   background: var(--md-sys-color-surface);
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
-ge-footer:not(:defined) {
-  border-top: 1px solid var(--md-sys-color-outline-variant);
-  border-bottom: 0;
-}
-.ge-repli {
+.ge-entete__marque {
   display: flex;
   align-items: center;
-  min-height: 64px;
-  padding: 0 var(--md-ref-spacings-8);
-  font-size: var(--md-sys-typescale-title-large-size);
+  gap: var(--md-ref-spacings-4);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+.ge-entete__site {
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
   font-weight: var(--md-ref-typeface-weight-medium);
 }
-ge-footer .ge-repli {
-  font-size: var(--md-sys-typescale-body-medium-size);
-  font-weight: var(--md-ref-typeface-weight-regular);
-  gap: var(--md-ref-spacings-6);
+.ge-entete__outils {
+  display: flex;
+  gap: var(--md-ref-spacings-2);
 }
-:defined > .ge-repli {
-  display: none;
+.ge-entete__outil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-ref-spacings-1);
+  min-width: 64px;
+  padding: var(--md-ref-spacings-2);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+  font-size: var(--md-sys-typescale-body-small-size);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ge-entete__outil:hover {
+  background: var(--md-sys-color-surface-container-low);
+}
+.ge-entete__marque:focus-visible,
+.ge-entete__outil:focus-visible,
+.ge-pied a:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Footer ge.ch */
+.ge-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-ref-spacings-6);
+  padding: var(--md-ref-spacings-4) var(--md-ref-spacings-8);
+  background: var(--md-sys-color-surface);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+.ge-pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+.ge-pied__liens li + li {
+  border-left: 1px solid var(--md-sys-color-outline);
+}
+.ge-pied__liens a {
+  display: block;
+  padding: 0 var(--md-ref-spacings-3);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+.ge-pied__liens li:first-child a {
+  padding-left: 0;
+}
+.ge-pied__liens a:hover {
+  text-decoration: underline;
 }
 
 /* Fil d'Ariane */
