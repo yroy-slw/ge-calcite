@@ -184,7 +184,8 @@ body {
 
 .ge-app__corps {
   position: relative;
-  height: var(--ge-app-hauteur, 620px);
+  /* height: var(--ge-app-hauteur, 620px); */
+  height: calc(100vh - 398px);
 }
 
 /* ---------- Carte (zone de remplacement du widget arcgis-map) ---------- */
