@@ -1,6 +1,6 @@
 # ge-calcite
 
-Calcite à l'État de Genève : le thème GE, la coque ge.ch, des patterns et des vues de référence,
+Calcite, patterns et des vues de référence,
 dans un Storybook. Calcite est consommé directement depuis npm (`@esri/calcite-components`, version fixée) ;
 aucun composant n'est copié ni redessiné.
 
